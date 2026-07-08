@@ -1,0 +1,271 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Fiscal Career Week{% endblock %}</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF6EF',
+                        paper: '#FFFFFF',
+                        ink: '#1C1917',
+                        accent: { DEFAULT: '#E11D48', dark: '#BE123C', soft: '#FFE4E6' },
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Fonts: editorial serif + clean sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&display=swap" rel="stylesheet">
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        [x-cloak]{display:none !important;}
+        :root{ --accent:#E11D48; }
+
+        /* ---- Page loader ---- */
+        #page-loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#FAF6EF;transition:opacity .6s ease,visibility .6s ease;}
+        #page-loader.hidden{opacity:0;visibility:hidden;}
+        .loader-mark{font-family:"Playfair Display",serif;font-weight:900;font-size:3.5rem;letter-spacing:-.03em;color:#1C1917;line-height:1;}
+        .loader-bar{height:3px;width:130px;margin-top:18px;border-radius:999px;background:#e7e2d9;overflow:hidden;position:relative;}
+        .loader-bar::after{content:"";position:absolute;inset:0;width:45%;border-radius:999px;background:var(--accent);animation:loadbar 1.1s ease-in-out infinite;}
+        @keyframes loadbar{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}
+
+        /* ---- Scroll progress bar ---- */
+        #scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60;transition:width .12s linear;}
+
+        /* ---- Reveal on scroll ---- */
+        .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);}
+        .reveal.in{opacity:1;transform:none;}
+        .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.40s}
+
+        /* ---- Shimmer image placeholder ---- */
+        .shimmer{position:relative;overflow:hidden;background:#ece7df;}
+        .shimmer::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:shimmer 1.9s infinite;}
+        .skeleton{position:relative;overflow:hidden;background:#ece7df;border-radius:.6rem;}
+        .skeleton::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:shimmer 1.6s infinite;}
+        @keyframes shimmer{100%{transform:translateX(100%)}}
+
+        /* ---- Infinite marquee ---- */
+        .marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);}
+        .marquee-track{display:flex;gap:1.25rem;width:max-content;animation:marquee 34s linear infinite;}
+        .marquee:hover .marquee-track{animation-play-state:paused;}
+        @keyframes marquee{to{transform:translateX(-50%)}}
+
+        /* ---- Floating decor ---- */
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+        .float{animation:float 6s ease-in-out infinite;}
+        .float-slow{animation:float 9s ease-in-out infinite;}
+
+        /* ---- Respect reduced motion ---- */
+        @media (prefers-reduced-motion: reduce){
+            .reveal{opacity:1!important;transform:none!important;}
+            .float,.float-slow,.marquee-track,.shimmer::after,.skeleton::after,.loader-bar::after{animation:none!important;}
+        }
+    </style>
+    <noscript><style>.reveal{opacity:1!important;transform:none!important}#page-loader{display:none!important}</style></noscript>
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-cream text-ink font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- ===== Page loader ===== -->
+    <div id="page-loader">
+        <div class="loader-mark">FCW</div>
+        <div class="loader-bar"></div>
+    </div>
+
+    <!-- ===== Scroll progress ===== -->
+    <div id="scroll-progress"></div>
+
+    <!-- ===== Navbar ===== -->
+    <header x-data="{ open: false, scrolled: false }" @scroll.window="scrolled = window.scrollY > 16"
+            class="sticky top-0 z-50 transition-all duration-300"
+            :class="scrolled ? 'bg-cream/95 backdrop-blur shadow-sm shadow-stone-900/5 border-b border-stone-200' : 'bg-cream/80 backdrop-blur border-b border-transparent'">
+        <nav class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="flex h-20 items-center justify-between">
+                <a href="{% url 'core:home' %}" class="flex items-center gap-2 group">
+                    <span class="font-serif text-2xl font-black tracking-tight transition-transform group-hover:-rotate-6">FCW</span>
+                    <span class="hidden sm:block text-xs uppercase tracking-[0.25em] text-stone-500 border-l border-stone-300 pl-2 leading-tight">Fiscal<br>Career Week</span>
+                </a>
+
+                <!-- Desktop links -->
+                <div class="hidden md:flex items-center gap-9 text-sm font-medium">
+                    {% url 'core:home' as url_home %}
+                    {% url 'core:main_event' as url_main %}
+                    {% url 'core:pre_event' as url_pre %}
+                    {% url 'careerhub:gate' as url_hub %}
+                    <a href="{{ url_home }}" class="relative group {% if request.path == url_home %}text-accent{% endif %}">Home<span class="absolute -bottom-1.5 left-0 h-0.5 bg-accent transition-all duration-300 {% if request.path == url_home %}w-full{% else %}w-0 group-hover:w-full{% endif %}"></span></a>
+                    <a href="{{ url_main }}" class="relative group {% if request.path == url_main %}text-accent{% endif %}">Main Event<span class="absolute -bottom-1.5 left-0 h-0.5 bg-accent transition-all duration-300 {% if request.path == url_main %}w-full{% else %}w-0 group-hover:w-full{% endif %}"></span></a>
+                    <a href="{{ url_pre }}" class="relative group {% if request.path == url_pre %}text-accent{% endif %}">Pre Event<span class="absolute -bottom-1.5 left-0 h-0.5 bg-accent transition-all duration-300 {% if request.path == url_pre %}w-full{% else %}w-0 group-hover:w-full{% endif %}"></span></a>
+                    <a href="{{ url_hub }}" class="relative group {% if '/career-hub' in request.path %}text-accent{% endif %}">Career Hub<span class="absolute -bottom-1.5 left-0 h-0.5 bg-accent transition-all duration-300 {% if '/career-hub' in request.path %}w-full{% else %}w-0 group-hover:w-full{% endif %}"></span></a>
+                </div>
+
+                <!-- Auth area -->
+                <div class="hidden md:flex items-center gap-3">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'accounts:dashboard' %}" class="text-sm font-medium hover:text-accent transition">Dashboard</a>
+                        <form method="post" action="{% url 'accounts:logout' %}">
+                            {% csrf_token %}
+                            <button class="rounded-full bg-ink px-5 py-2 text-sm font-medium text-white hover:bg-stone-700 transition active:scale-95">Logout</button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'accounts:login' %}" class="text-sm font-medium hover:text-accent transition">Log In</a>
+                        <a href="{% url 'accounts:register' %}" class="rounded-full bg-accent px-5 py-2 text-sm font-medium text-white shadow-lg shadow-accent/20 hover:bg-accent-dark hover:shadow-accent/30 transition active:scale-95">Daftar</a>
+                    {% endif %}
+                </div>
+
+                <!-- Mobile toggle -->
+                <button @click="open = !open" class="md:hidden p-2 -mr-2" aria-label="Menu">
+                    <svg x-show="!open" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <svg x-show="open" x-cloak class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Mobile menu -->
+            <div x-show="open" x-cloak x-transition.opacity class="md:hidden pb-6 space-y-1 text-sm font-medium" style="display:none;">
+                <a href="{% url 'core:home' %}" class="block py-2.5 border-b border-stone-100">Home</a>
+                <a href="{% url 'core:main_event' %}" class="block py-2.5 border-b border-stone-100">Main Event</a>
+                <a href="{% url 'core:pre_event' %}" class="block py-2.5 border-b border-stone-100">Pre Event</a>
+                <a href="{% url 'careerhub:gate' %}" class="block py-2.5 border-b border-stone-100">Career Hub</a>
+                <div class="pt-4 flex gap-3">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'accounts:dashboard' %}" class="rounded-full bg-ink px-5 py-2 text-white">Dashboard</a>
+                        <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="rounded-full border border-stone-300 px-5 py-2">Logout</button></form>
+                    {% else %}
+                        <a href="{% url 'accounts:login' %}" class="rounded-full border border-stone-300 px-5 py-2">Log In</a>
+                        <a href="{% url 'accounts:register' %}" class="rounded-full bg-accent px-5 py-2 text-white">Daftar</a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ===== Messages (toast, top-right) ===== -->
+    {% if messages %}
+    <div class="fixed top-24 right-4 z-50 w-full max-w-sm space-y-2 px-2">
+        {% for message in messages %}
+        <div x-data="{ show: false }" x-init="$nextTick(()=>show=true); setTimeout(()=>show=false, 5000)"
+             x-show="show" x-cloak
+             x-transition:enter="transition duration-300" x-transition:enter-start="opacity-0 translate-x-6" x-transition:enter-end="opacity-100 translate-x-0"
+             x-transition:leave="transition duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0 translate-x-6"
+             class="flex items-start justify-between gap-4 rounded-xl border px-4 py-3 text-sm shadow-lg shadow-stone-900/5
+             {% if message.tags == 'success' %}bg-white border-emerald-200 text-emerald-800
+             {% elif message.tags == 'error' %}bg-white border-rose-200 text-rose-800
+             {% else %}bg-white border-stone-200 text-stone-700{% endif %}">
+            <span>{{ message }}</span>
+            <button @click="show = false" class="opacity-50 hover:opacity-100">&times;</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- ===== Page content ===== -->
+    <main class="flex-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="bg-ink text-stone-300 mt-24">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8 py-16">
+            <div class="grid gap-10 md:grid-cols-3">
+                <div>
+                    <p class="font-serif text-3xl font-black text-white">Fiscal Career Week</p>
+                    <p class="mt-3 text-sm leading-relaxed text-stone-400 max-w-xs">Break Limits, Build Futures — career development event by Project Management Division KOSTAF FIA UI.</p>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-[0.25em] text-stone-500">Navigasi</p>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li><a href="{% url 'core:home' %}" class="hover:text-white transition">Home</a></li>
+                        <li><a href="{% url 'core:main_event' %}" class="hover:text-white transition">Main Event</a></li>
+                        <li><a href="{% url 'core:pre_event' %}" class="hover:text-white transition">Pre Event</a></li>
+                        <li><a href="{% url 'careerhub:gate' %}" class="hover:text-white transition">Career Hub</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-[0.25em] text-stone-500">Didukung Oleh</p>
+                    <div class="mt-4 flex flex-wrap gap-3">
+                        {% for s in "12345" %}
+                        <div class="shimmer h-10 w-20 rounded-md opacity-40" title="Logo sponsor (placeholder)"></div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-stone-800 pt-6 text-xs text-stone-500">
+                © {% now "Y" %} Fiscal Career Week · KOSTAF FIA UI. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== Scripts: loader, scroll progress, reveal, Alpine components ===== -->
+    <script>
+        // Page loader fade-out
+        (function () {
+            function hideLoader() { var l = document.getElementById('page-loader'); if (l) l.classList.add('hidden'); }
+            window.addEventListener('load', function () { setTimeout(hideLoader, 300); });
+            setTimeout(hideLoader, 1600); // safety net
+        })();
+
+        // Scroll progress bar
+        (function () {
+            var bar = document.getElementById('scroll-progress');
+            function update() {
+                var el = document.documentElement;
+                var max = el.scrollHeight - el.clientHeight;
+                bar.style.width = (max > 0 ? (el.scrollTop / max) * 100 : 0) + '%';
+            }
+            document.addEventListener('scroll', update, { passive: true });
+            update();
+        })();
+
+        // Reveal-on-scroll via IntersectionObserver
+        (function () {
+            if (!('IntersectionObserver' in window)) {
+                document.querySelectorAll('.reveal').forEach(function (e) { e.classList.add('in'); });
+                return;
+            }
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            function bind() { document.querySelectorAll('.reveal:not(.in)').forEach(function (el) { io.observe(el); }); }
+            if (document.readyState !== 'loading') bind(); else document.addEventListener('DOMContentLoaded', bind);
+        })();
+
+        // Alpine component: testimonial coverflow carousel
+        document.addEventListener('alpine:init', function () {
+            Alpine.data('testimonials', function () {
+                return {
+                    items: JSON.parse(document.getElementById('testi-data').textContent),
+                    i: 0, fade: false, timer: null,
+                    get len() { return this.items.length; },
+                    at(o) { var n = ((this.i + o) % this.len + this.len) % this.len; return this.items[n]; },
+                    swap(n) { this.fade = true; var self = this; setTimeout(function () { self.i = ((n % self.len) + self.len) % self.len; self.fade = false; }, 170); },
+                    next() { this.swap(this.i + 1); },
+                    prev() { this.swap(this.i - 1); },
+                    start() { this.stop(); var self = this; this.timer = setInterval(function () { self.next(); }, 6000); },
+                    stop() { if (this.timer) clearInterval(this.timer); },
+                };
+            });
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

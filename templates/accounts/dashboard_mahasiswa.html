@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — Fiscal Career Week{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-5xl px-6 lg:px-8 py-16">
+    <div class="flex items-end justify-between flex-wrap gap-4">
+        <div>
+            <p class="text-xs uppercase tracking-[0.25em] text-accent font-semibold">Mahasiswa</p>
+            <h1 class="mt-3 font-serif text-4xl lg:text-5xl font-bold">Halo, {{ user.username }}</h1>
+            {% if user.prodi %}<p class="mt-2 text-stone-500">{{ user.prodi }}</p>{% endif %}
+        </div>
+        <a href="{% url 'careerhub:gate' %}" class="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white hover:bg-accent-dark transition">Cari Lowongan →</a>
+    </div>
+
+    <h2 class="mt-14 font-serif text-2xl font-bold">Lamaran Saya</h2>
+    <div class="mt-5 space-y-4">
+        {% for app in applications %}
+        <div class="reveal flex items-center justify-between gap-4 rounded-2xl border border-stone-200 bg-paper p-6 hover:shadow-lg hover:shadow-stone-900/5 transition">
+            <div>
+                <p class="font-semibold text-lg">{{ app.job.judul }}</p>
+                <p class="text-sm text-stone-500">{{ app.job.company.nama }} · dilamar {{ app.created_at|date:"d M Y" }}</p>
+                <div class="mt-3 flex gap-3 text-xs">
+                    <a href="{{ app.cv.url }}" target="_blank" class="font-medium text-accent hover:underline">Lihat CV</a>
+                    <a href="{{ app.motivation_letter.url }}" target="_blank" class="font-medium text-accent hover:underline">Motivation Letter</a>
+                </div>
+            </div>
+            <span class="shrink-0 rounded-full px-3 py-1 text-xs font-semibold
+                {% if app.status == 'accepted' %}bg-emerald-100 text-emerald-700
+                {% elif app.status == 'rejected' %}bg-rose-100 text-rose-700
+                {% elif app.status == 'reviewed' %}bg-amber-100 text-amber-700
+                {% else %}bg-stone-100 text-stone-600{% endif %}">
+                {{ app.get_status_display }}
+            </span>
+        </div>
+        {% empty %}
+        <div class="rounded-2xl border border-dashed border-stone-300 p-12 text-center">
+            <p class="text-stone-500">Kamu belum melamar lowongan apapun.</p>
+            <a href="{% url 'careerhub:gate' %}" class="mt-4 inline-block font-semibold text-accent hover:text-accent-dark">Jelajahi Career Hub →</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

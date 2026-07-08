@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Admin — Fiscal Career Week{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-7xl px-6 lg:px-8 py-16">
+    <div class="flex items-end justify-between flex-wrap gap-4">
+        <div>
+            <p class="text-xs uppercase tracking-[0.25em] text-accent font-semibold">Admin</p>
+            <h1 class="mt-3 font-serif text-4xl lg:text-5xl font-bold">Halo, {{ user.username }}</h1>
+            <p class="mt-2 text-stone-500">Ringkasan data Fiscal Career Week.</p>
+        </div>
+        <a href="/admin/" class="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white hover:bg-stone-700 transition">Buka Django Admin →</a>
+    </div>
+
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="reveal rounded-2xl border border-stone-200 bg-paper p-7 hover:-translate-y-1 hover:shadow-lg hover:shadow-stone-900/5 transition">
+            <p class="text-sm text-stone-500">Mahasiswa</p>
+            <p class="mt-2 font-serif text-4xl font-black">{{ total_mahasiswa }}</p>
+        </div>
+        <div class="reveal rounded-2xl border border-stone-200 bg-paper p-7 hover:-translate-y-1 hover:shadow-lg hover:shadow-stone-900/5 transition">
+            <p class="text-sm text-stone-500">Perusahaan</p>
+            <p class="mt-2 font-serif text-4xl font-black">{{ total_perusahaan }}</p>
+        </div>
+        <div class="reveal rounded-2xl border border-stone-200 bg-paper p-7 hover:-translate-y-1 hover:shadow-lg hover:shadow-stone-900/5 transition">
+            <p class="text-sm text-stone-500">Lowongan</p>
+            <p class="mt-2 font-serif text-4xl font-black">{{ total_jobs }}</p>
+        </div>
+        <div class="reveal rounded-2xl border border-stone-200 bg-paper p-7 hover:-translate-y-1 hover:shadow-lg hover:shadow-stone-900/5 transition">
+            <p class="text-sm text-stone-500">Lamaran</p>
+            <p class="mt-2 font-serif text-4xl font-black">{{ total_applications }}</p>
+        </div>
+        <div class="reveal rounded-2xl border border-stone-200 bg-paper p-7 hover:-translate-y-1 hover:shadow-lg hover:shadow-stone-900/5 transition">
+            <p class="text-sm text-stone-500">Referral Code</p>
+            <p class="mt-2 font-serif text-4xl font-black">{{ total_referrals }}</p>
+        </div>
+        <div class="reveal rounded-2xl border border-stone-200 bg-paper p-7 hover:-translate-y-1 hover:shadow-lg hover:shadow-stone-900/5 transition">
+            <p class="text-sm text-stone-500">Registrasi Event</p>
+            <p class="mt-2 font-serif text-4xl font-black">{{ total_event_reg }}</p>
+        </div>
+    </div>
+
+    <div class="reveal mt-14">
+        <h2 class="font-serif text-2xl font-bold">Lamaran Terbaru</h2>
+        <div class="mt-5 overflow-hidden rounded-2xl border border-stone-200 bg-paper">
+            <table class="w-full text-sm">
+                <thead class="bg-cream text-left text-xs uppercase tracking-wider text-stone-500">
+                    <tr>
+                        <th class="px-6 py-4 font-semibold">Mahasiswa</th>
+                        <th class="px-6 py-4 font-semibold">Lowongan</th>
+                        <th class="px-6 py-4 font-semibold">Status</th>
+                        <th class="px-6 py-4 font-semibold">Tanggal</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-100">
+                    {% for app in recent_applications %}
+                    <tr>
+                        <td class="px-6 py-4 font-medium">{{ app.mahasiswa.username }}</td>
+                        <td class="px-6 py-4 text-stone-600">{{ app.job.judul }}</td>
+                        <td class="px-6 py-4">{{ app.get_status_display }}</td>
+                        <td class="px-6 py-4 text-stone-500">{{ app.created_at|date:"d M Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="px-6 py-10 text-center text-stone-400">Belum ada lamaran.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

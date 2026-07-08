@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+
+{% block title %}Fiscal Career Week — Break Limits, Build Futures{% endblock %}
+
+{% block content %}
+
+<!-- ===== Hero ===== -->
+<section class="relative overflow-hidden">
+    <!-- soft accent glow -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-32 -left-24 h-96 w-96 rounded-full bg-accent/10 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-40 right-0 h-72 w-72 rounded-full bg-accent/5 blur-3xl"></div>
+
+    <div class="mx-auto max-w-7xl px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28">
+        <div class="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-center">
+            <!-- Left: copy -->
+            <div>
+                <p class="reveal inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white/60 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-stone-600">
+                    <span class="h-1.5 w-1.5 rounded-full bg-accent animate-pulse"></span>
+                    KOSTAF FIA UI · Project Management
+                </p>
+                <h1 class="reveal d1 mt-8 font-serif text-5xl sm:text-6xl lg:text-7xl font-black leading-[1.05] tracking-tight">
+                    Break Limits,<br>
+                    <span class="text-accent italic">Build</span> Futures.
+                </h1>
+                <p class="reveal d2 mt-8 max-w-xl text-lg leading-relaxed text-stone-600">
+                    One step closer to excel your future endeavours with an all-in-one career
+                    development event held by KOSTAF FIA UI — Job Fair, Tax Seminar, Workshop,
+                    dan Career Visit dalam satu rangkaian.
+                </p>
+                <div class="reveal d3 mt-10 flex flex-wrap items-center gap-4">
+                    <a href="{% url 'careerhub:gate' %}" class="group rounded-full bg-accent px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-accent/25 hover:bg-accent-dark hover:shadow-accent/40 hover:-translate-y-0.5 transition active:scale-95">
+                        Masuk Career Hub <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
+                    </a>
+                    <a href="#about" class="rounded-full border border-stone-300 px-7 py-3 text-sm font-semibold hover:border-ink hover:-translate-y-0.5 transition">
+                        Pelajari Lebih Lanjut
+                    </a>
+                </div>
+                <!-- mini stats -->
+                <div class="reveal d4 mt-12 flex gap-10">
+                    <div><p class="font-serif text-3xl font-black">4</p><p class="text-xs uppercase tracking-wider text-stone-500">Rangkaian Acara</p></div>
+                    <div><p class="font-serif text-3xl font-black">20+</p><p class="text-xs uppercase tracking-wider text-stone-500">Perusahaan</p></div>
+                    <div><p class="font-serif text-3xl font-black">1000+</p><p class="text-xs uppercase tracking-wider text-stone-500">Partisipan</p></div>
+                </div>
+            </div>
+
+            <!-- Right: floating image placeholder + decor -->
+            <div class="reveal d2 relative">
+                <div class="float">
+                    {% include "partials/img_placeholder.html" with ratio="aspect-[4/5]" label="Foto Hero" extra="shadow-2xl shadow-stone-900/10 ring-1 ring-stone-200" %}
+                </div>
+                <!-- floating accent badge -->
+                <div class="float-slow absolute -left-6 bottom-12 hidden sm:block rounded-2xl bg-white p-4 shadow-xl shadow-stone-900/10 ring-1 ring-stone-100">
+                    <p class="font-serif text-2xl font-black text-accent">FCW</p>
+                    <p class="text-[10px] uppercase tracking-wider text-stone-500">2025</p>
+                </div>
+                <!-- decorative star -->
+                <svg class="float absolute -right-4 -top-4 h-16 w-16 text-accent/80" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.4 7.6L22 10l-7.6 2.4L12 20l-2.4-7.6L2 10l7.6-2.4z"/></svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Oversized editorial wordmark -->
+    <p aria-hidden="true" class="pointer-events-none select-none absolute -right-10 bottom-0 font-serif text-[12rem] lg:text-[18rem] font-black leading-none text-accent/5">FCW</p>
+</section>
+
+<!-- ===== Documentation marquee (infinite right→left) ===== -->
+<section class="py-14 border-y border-stone-200 bg-paper">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <div class="reveal flex items-end justify-between gap-4">
+            <div>
+                <p class="text-xs uppercase tracking-[0.25em] text-accent font-semibold">Galeri</p>
+                <h2 class="mt-2 font-serif text-3xl lg:text-4xl font-bold">Dokumentasi Kegiatan</h2>
+            </div>
+            <p class="hidden sm:block text-sm text-stone-400">Geser otomatis · hover untuk jeda</p>
+        </div>
+    </div>
+    <div class="marquee mt-10">
+        <div class="marquee-track">
+            {# Two identical sets for a seamless -50% loop. #}
+            {% for n in "123456" %}
+            <div class="shimmer h-48 w-72 shrink-0 rounded-2xl ring-1 ring-stone-200 grid place-items-center">
+                <div class="relative z-10 flex flex-col items-center gap-1.5 text-stone-400">
+                    <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/></svg>
+                    <span class="text-[10px] uppercase tracking-[0.18em]">Dokumentasi</span>
+                </div>
+            </div>
+            {% endfor %}
+            {% for n in "123456" %}
+            <div class="shimmer h-48 w-72 shrink-0 rounded-2xl ring-1 ring-stone-200 grid place-items-center" aria-hidden="true">
+                <div class="relative z-10 flex flex-col items-center gap-1.5 text-stone-400">
+                    <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/></svg>
+                    <span class="text-[10px] uppercase tracking-[0.18em]">Dokumentasi</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ===== About ===== -->
+<section id="about" class="bg-cream">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8 py-20 lg:py-28 grid gap-14 lg:grid-cols-2 lg:items-center">
+        <div class="reveal relative order-2 lg:order-1">
+            {% include "partials/img_placeholder.html" with ratio="aspect-[4/3]" label="Tentang Event" extra="ring-1 ring-stone-200 shadow-xl shadow-stone-900/5" %}
+            <svg class="float absolute -bottom-5 -right-5 h-20 w-20 text-accent/70" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.4 7.6L22 10l-7.6 2.4L12 20l-2.4-7.6L2 10l7.6-2.4z"/></svg>
+        </div>
+        <div class="order-1 lg:order-2">
+            <p class="reveal text-xs uppercase tracking-[0.25em] text-accent font-semibold">About Us</p>
+            <h2 class="reveal d1 mt-4 font-serif text-4xl lg:text-5xl font-bold leading-tight">Acara karier terbesar untuk calon profesional pajak.</h2>
+            <div class="reveal d2 mt-6 space-y-5 text-lg leading-relaxed text-stone-600">
+                <p>
+                    Fiscal Career Week adalah acara pengembangan karier terbesar yang
+                    diselenggarakan oleh Divisi Project Management KOSTAF FIA UI, bertujuan
+                    mempersiapkan mahasiswa — khususnya mahasiswa Administrasi Fiskal UI —
+                    menapaki karier sebagai future tax professional.
+                </p>
+                <p>
+                    Rangkaian acara mencakup <span class="font-semibold text-ink">Job Fair</span>,
+                    <span class="font-semibold text-ink">Tax Seminar</span>,
+                    <span class="font-semibold text-ink">Workshop</span>, dan
+                    <span class="font-semibold text-ink">Career Visit</span>.
+                </p>
+            </div>
+            <a href="https://instagram.com" class="reveal d3 mt-7 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-dark">
+                @fiscalcareerweek · Instagram →
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Timeline ===== -->
+<section class="border-y border-stone-200 bg-paper">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8 py-20 lg:py-28">
+        <div class="reveal flex items-end justify-between flex-wrap gap-4">
+            <h2 class="font-serif text-4xl lg:text-5xl font-bold">Our Timeline</h2>
+            <p class="text-stone-500 max-w-sm">Rangkaian acara Fiscal Career Week sepanjang tahun.</p>
+        </div>
+
+        <div class="relative mt-16">
+            <!-- connecting line -->
+            <div aria-hidden="true" class="hidden lg:block absolute left-0 right-0 top-4 h-px bg-gradient-to-r from-transparent via-stone-300 to-transparent"></div>
+            <ol class="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
+                {% for item in timeline %}
+                <li class="reveal d{{ forloop.counter }} relative">
+                    <span class="relative z-10 flex h-9 w-9 items-center justify-center rounded-full bg-accent text-xs font-bold text-white ring-4 ring-cream shadow">{{ forloop.counter }}</span>
+                    <p class="mt-5 font-semibold text-lg leading-snug">{{ item.title }}</p>
+                    <p class="mt-1 text-sm text-stone-500">{{ item.date }}</p>
+                </li>
+                {% endfor %}
+            </ol>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Testimonials (coverflow carousel) ===== -->
+{{ testimonials|json_script:"testi-data" }}
+<section class="bg-cream overflow-hidden">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8 py-20 lg:py-28">
+        <div class="reveal max-w-2xl">
+            <p class="text-xs uppercase tracking-[0.25em] text-accent font-semibold">Testimonials</p>
+            <h2 class="mt-4 font-serif text-4xl lg:text-5xl font-bold leading-tight">Experience through the participants' eyes.</h2>
+        </div>
+
+        <div class="reveal mt-14" x-data="testimonials" x-init="start()" @mouseenter="stop()" @mouseleave="start()">
+            <div class="flex items-center justify-center gap-6">
+                <!-- prev (peek) -->
+                <button @click="prev()" class="hidden lg:flex w-64 shrink-0 flex-col rounded-2xl border border-stone-200 bg-white/60 p-6 text-left opacity-50 scale-90 hover:opacity-80 transition cursor-pointer">
+                    <span class="font-serif text-4xl leading-none text-accent/40">&ldquo;</span>
+                    <p class="mt-1 text-sm text-stone-500 line-clamp-3" x-text="at(-1).quote"></p>
+                    <p class="mt-4 text-sm font-semibold text-stone-700" x-text="at(-1).name"></p>
+                </button>
+
+                <!-- active (highlighted) -->
+                <div class="relative w-full max-w-xl shrink-0">
+                    <div class="rounded-3xl border border-stone-200 bg-white p-8 sm:p-10 shadow-2xl shadow-stone-900/10 transition-all duration-300"
+                         :class="fade ? 'opacity-0 translate-y-3' : 'opacity-100 translate-y-0'">
+                        <div class="flex items-center gap-4">
+                            <div class="shimmer h-14 w-14 rounded-full ring-2 ring-accent/20"></div>
+                            <div>
+                                <p class="font-semibold text-lg" x-text="at(0).name"></p>
+                                <p class="text-sm text-stone-500" x-text="at(0).role"></p>
+                            </div>
+                        </div>
+                        <span class="mt-6 block font-serif text-5xl leading-none text-accent">&ldquo;</span>
+                        <blockquote class="mt-1 text-lg leading-relaxed text-stone-700" x-text="at(0).quote"></blockquote>
+                    </div>
+                </div>
+
+                <!-- next (peek) -->
+                <button @click="next()" class="hidden lg:flex w-64 shrink-0 flex-col rounded-2xl border border-stone-200 bg-white/60 p-6 text-left opacity-50 scale-90 hover:opacity-80 transition cursor-pointer">
+                    <span class="font-serif text-4xl leading-none text-accent/40">&ldquo;</span>
+                    <p class="mt-1 text-sm text-stone-500 line-clamp-3" x-text="at(1).quote"></p>
+                    <p class="mt-4 text-sm font-semibold text-stone-700" x-text="at(1).name"></p>
+                </button>
+            </div>
+
+            <!-- controls -->
+            <div class="mt-10 flex items-center justify-center gap-6">
+                <button @click="prev()" aria-label="Sebelumnya" class="grid h-11 w-11 place-items-center rounded-full border border-stone-300 hover:border-ink hover:bg-white transition active:scale-90">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <div class="flex items-center gap-2">
+                    <template x-for="(t, idx) in items" :key="idx">
+                        <button @click="swap(idx)" :aria-label="'Testimoni ' + (idx+1)"
+                                class="h-2 rounded-full transition-all duration-300"
+                                :class="idx === i ? 'w-8 bg-accent' : 'w-2 bg-stone-300 hover:bg-stone-400'"></button>
+                    </template>
+                </div>
+                <button @click="next()" aria-label="Berikutnya" class="grid h-11 w-11 place-items-center rounded-full border border-stone-300 hover:border-ink hover:bg-white transition active:scale-90">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="mx-auto max-w-7xl px-6 lg:px-8 py-20 lg:py-28">
+    <div class="reveal relative overflow-hidden rounded-3xl bg-ink px-8 py-16 lg:px-20 lg:py-20 text-center">
+        <div aria-hidden="true" class="pointer-events-none absolute -top-20 -right-16 h-72 w-72 rounded-full bg-accent/20 blur-3xl"></div>
+        <h2 class="relative font-serif text-4xl lg:text-5xl font-bold text-white">Siap memulai perjalanan kariermu?</h2>
+        <p class="relative mt-4 text-stone-400 max-w-xl mx-auto">Daftar sebagai mahasiswa dan akses lowongan dari perusahaan partner di Career Hub.</p>
+        <div class="relative mt-10 flex flex-wrap justify-center gap-4">
+            <a href="{% url 'accounts:register' %}" class="rounded-full bg-accent px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-accent/25 hover:bg-accent-dark hover:-translate-y-0.5 transition active:scale-95">Daftar Sekarang</a>
+            <a href="{% url 'careerhub:gate' %}" class="rounded-full border border-stone-600 px-7 py-3 text-sm font-semibold text-white hover:border-white hover:-translate-y-0.5 transition">Lihat Career Hub</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

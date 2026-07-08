@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Main Event — Fiscal Career Week{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-7xl px-6 lg:px-8 pt-20 pb-16">
+    <p class="reveal text-xs uppercase tracking-[0.25em] text-accent font-semibold">Main Event</p>
+    <h1 class="reveal d1 mt-4 font-serif text-5xl lg:text-6xl font-black leading-tight max-w-3xl">Job Fair &amp; Tax Seminar</h1>
+    <p class="reveal d2 mt-6 max-w-2xl text-lg leading-relaxed text-stone-600">
+        Acara utama Fiscal Career Week — mempertemukan mahasiswa dengan perusahaan partner
+        melalui Job Fair, serta wawasan industri lewat Tax Seminar bersama praktisi terbaik.
+    </p>
+    <div class="reveal d3 mt-12 grid gap-6 sm:grid-cols-3">
+        {% include "partials/img_placeholder.html" with ratio="aspect-[4/3]" label="Job Fair" extra="ring-1 ring-stone-200" %}
+        {% include "partials/img_placeholder.html" with ratio="aspect-[4/3]" label="Tax Seminar" extra="ring-1 ring-stone-200" %}
+        {% include "partials/img_placeholder.html" with ratio="aspect-[4/3]" label="Suasana Acara" extra="ring-1 ring-stone-200" %}
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-6 lg:px-8 pb-24">
+    <ol class="grid gap-px overflow-hidden rounded-2xl border border-stone-200 bg-stone-200 sm:grid-cols-2 lg:grid-cols-5">
+        {% for item in timeline %}
+        <li class="reveal d{{ forloop.counter }} bg-paper p-7">
+            <span class="font-serif text-3xl font-black text-accent/30">0{{ forloop.counter }}</span>
+            <p class="mt-4 font-semibold text-lg leading-snug">{{ item.title }}</p>
+            <p class="mt-1 text-sm text-stone-500">{{ item.date }}</p>
+        </li>
+        {% endfor %}
+    </ol>
+    <div class="mt-12">
+        <a href="{% url 'careerhub:gate' %}" class="rounded-full bg-accent px-7 py-3 text-sm font-semibold text-white hover:bg-accent-dark transition">Akses Career Hub →</a>
+    </div>
+</section>
+{% endblock %}
